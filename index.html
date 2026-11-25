@@ -1539,7 +1539,6 @@
     </div>
     <div class="cta-row">
       <button class="landing-link" id="playBtn" type="button">Play</button>
-      <button class="landing-link" id="dailyBtn" type="button">Daily</button>
       <button class="landing-link" id="customizeBtn" type="button">Customize</button>
     </div>
   </main>
@@ -1556,6 +1555,7 @@
     <div id="roundSetupList" class="round-setup-list"></div>
     <p id="setupStatus" class="setup-status" aria-live="polite"></p>
     <div class="setup-actions">
+      <button class="pill-btn" id="saveHtmlBtn" type="button">Save to HTML file</button>
       <button class="pill-btn" id="saveSetupBtn" type="button">Save 15 answers</button>
       <button class="outline-btn" id="cancelSetupBtn" type="button">Back</button>
     </div>
@@ -1961,7 +1961,7 @@
  
 
   <script>
-
+const initialHtmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 const landingPage = document.getElementById("landingPage");
 const setupPage = document.getElementById("setupPage");
 const gamePage = document.getElementById("gamePage");
@@ -1969,8 +1969,8 @@ const resultsPage = document.getElementById("resultsPage");
 const summaryPage = document.getElementById("summaryPage");
 
 const playBtn = document.getElementById("playBtn");
-const dailyBtn = document.getElementById("dailyBtn");
 const customizeBtn = document.getElementById("customizeBtn");
+const saveHtmlBtn = document.getElementById("saveHtmlBtn");
 const saveSetupBtn = document.getElementById("saveSetupBtn");
 const cancelSetupBtn = document.getElementById("cancelSetupBtn");
 const roundSetupList = document.getElementById("roundSetupList");
@@ -2212,7 +2212,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
       });
     }
 
-    function collectSetup() {
+    function collectSetup({ allowIncomplete = false } = {}) {
       const configuredRounds = [];
       const rows = [...roundSetupList.querySelectorAll(".round-editor")];
       for (let index = 0; index < rows.length; index += 1) {
@@ -2221,25 +2221,41 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
         const person = value("person");
         const image = value("image");
         const locationName = value("name");
-        const lat = Number(value("lat"));
-        const lng = Number(value("lng"));
-        const year = Number(value("year"));
-        if (!person) return { error: "Round " + (index + 1) + ": enter who is in this photo." };
-        let imageUrl;
-        try { imageUrl = new URL(image); } catch { return { error: "Round " + (index + 1) + ": enter a valid photo URL." }; }
-        if (!["http:", "https:"].includes(imageUrl.protocol)) return { error: "Round " + (index + 1) + ": photo URLs must use HTTP or HTTPS." };
-        if (!locationName) return { error: "Round " + (index + 1) + ": enter the correct location." };
-        if (!Number.isFinite(lat) || lat < -90 || lat > 90) return { error: "Round " + (index + 1) + ": latitude must be between -90 and 90." };
-        if (!Number.isFinite(lng) || lng < -180 || lng > 180) return { error: "Round " + (index + 1) + ": longitude must be between -180 and 180." };
-        if (!Number.isInteger(year) || year < YEAR_MIN || year > YEAR_MAX) return { error: "Round " + (index + 1) + ": year must be from 1970 to 2026." };
+        const latValue = value("lat");
+        const lngValue = value("lng");
+        const yearValue = value("year");
+        const lat = latValue === "" ? "" : Number(latValue);
+        const lng = lngValue === "" ? "" : Number(lngValue);
+        const year = yearValue === "" ? "" : Number(yearValue);
+        if (!allowIncomplete || person) {
+          if (!person) return { error: "Round " + (index + 1) + ": enter who is in this photo." };
+        }
+        if (!allowIncomplete || image) {
+          if (!image) return { error: "Round " + (index + 1) + ": enter a valid photo URL." };
+          let imageUrl;
+          try { imageUrl = new URL(image); } catch { return { error: "Round " + (index + 1) + ": enter a valid photo URL." }; }
+          if (!["http:", "https:"].includes(imageUrl.protocol)) return { error: "Round " + (index + 1) + ": photo URLs must use HTTP or HTTPS." };
+        }
+        if (!allowIncomplete || locationName) {
+          if (!locationName) return { error: "Round " + (index + 1) + ": enter the correct location." };
+        }
+        if (!allowIncomplete || latValue) {
+          if (latValue === "" || !Number.isFinite(lat) || lat < -90 || lat > 90) return { error: "Round " + (index + 1) + ": latitude must be between -90 and 90." };
+        }
+        if (!allowIncomplete || lngValue) {
+          if (lngValue === "" || !Number.isFinite(lng) || lng < -180 || lng > 180) return { error: "Round " + (index + 1) + ": longitude must be between -180 and 180." };
+        }
+        if (!allowIncomplete || yearValue) {
+          if (yearValue === "" || !Number.isInteger(year) || year < YEAR_MIN || year > YEAR_MAX) return { error: "Round " + (index + 1) + ": year must be from 1970 to 2026." };
+        }
         configuredRounds.push({ person, image, location: { lat, lng, name: locationName }, year });
       }
-      if (configuredRounds.length !== GAME_ROUND_COUNT) return { error: "All 15 rounds need answers." };
+      if (!allowIncomplete && configuredRounds.length !== GAME_ROUND_COUNT) return { error: "All 15 rounds need answers." };
       return { configuredRounds };
     }
 
-    function saveSetup() {
-      const setup = collectSetup();
+    function saveSetup({ allowIncomplete = false } = {}) {
+      const setup = collectSetup({ allowIncomplete });
       if (setup.error) {
         setupStatus.textContent = setup.error;
         return false;
@@ -2255,11 +2271,53 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
       return true;
     }
 
+    async function saveSetupToHtml() {
+      if (!saveSetup({ allowIncomplete: true })) return;
+      const roundsDeclaration = /const rounds\s*=\s*\[[\s\S]*?\n\s*\];/;
+      if (!roundsDeclaration.test(initialHtmlSource)) {
+        setupStatus.textContent = "Could not find the rounds variable in the HTML file.";
+        return;
+      }
+
+      const roundsSource = JSON.stringify(rounds, null, 2).replace(/</g, "\\u003c");
+      const updatedHtml = initialHtmlSource.replace(roundsDeclaration, "const rounds = " + roundsSource + ";");
+
+      try {
+        if (typeof window.showSaveFilePicker === "function") {
+          const fileHandle = await window.showSaveFilePicker({
+            suggestedName: "index.html",
+            types: [{ description: "HTML file", accept: { "text/html": [".html"] } }]
+          });
+          const writable = await fileHandle.createWritable();
+          await writable.write(updatedHtml);
+          await writable.close();
+          setupStatus.textContent = "Customized rounds saved to the HTML file.";
+          return;
+        }
+
+        const downloadUrl = URL.createObjectURL(new Blob([updatedHtml], { type: "text/html" }));
+        const downloadLink = document.createElement("a");
+        downloadLink.href = downloadUrl;
+        downloadLink.download = "index.html";
+        downloadLink.click();
+        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+        setupStatus.textContent = "Updated index.html downloaded. Replace the current file to use these rounds.";
+      } catch (error) {
+        if (error.name === "AbortError") {
+          setupStatus.textContent = "HTML save cancelled.";
+          return;
+        }
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        setupStatus.textContent = "Could not save the HTML file: " + errorMessage;
+      }
+    }
+
     function hasCompleteSetup() {
       return rounds.length === GAME_ROUND_COUNT && rounds.every(round => {
         if (!round || typeof round.image !== "string" || !round.image.trim()) return false;
         if (typeof round.person !== "string" || !round.person.trim()) return false;
         if (!round.location || typeof round.location.name !== "string" || !round.location.name.trim()) return false;
+        if (!String(round.location.lat ?? "").trim() || !String(round.location.lng ?? "").trim() || !String(round.year ?? "").trim()) return false;
         if (!Number.isFinite(Number(round.location.lat)) || Number(round.location.lat) < -90 || Number(round.location.lat) > 90) return false;
         if (!Number.isFinite(Number(round.location.lng)) || Number(round.location.lng) < -180 || Number(round.location.lng) > 180) return false;
         return Number.isInteger(Number(round.year)) && Number(round.year) >= YEAR_MIN && Number(round.year) <= YEAR_MAX;
@@ -3462,7 +3520,6 @@ function renderRound() {
     }
 
     playBtn.addEventListener("click", startConfiguredGame);
-    dailyBtn.addEventListener("click", startConfiguredGame);
 
     customizeBtn.addEventListener("click", () => {
       renderSetupFields();
@@ -3471,10 +3528,10 @@ function renderRound() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    saveHtmlBtn.addEventListener("click", saveSetupToHtml);
+
     saveSetupBtn.addEventListener("click", () => {
-      if (!saveSetup()) return;
-      resetForNewRun();
-      showGamePage();
+      saveSetup({ allowIncomplete: true });
     });
 
     cancelSetupBtn.addEventListener("click", () => {
