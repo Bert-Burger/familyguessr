@@ -1,42 +1,23 @@
 <!DOCTYPE html>
+<html lang="en"><head>
 
-<html lang="en">
+  <meta charset="UTF-8">
 
-<head>
-
-  <meta charset="UTF-8" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>TedGuesser</title>
 
  
 
-  <link
-
-    rel="stylesheet"
-
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-
-    crossorigin=""
-
-  />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
   <link rel="icon" type="image/png" href="data:image/png;base64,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">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 
-  <link
-
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-
-    rel="stylesheet"
-
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
  
 
@@ -1535,7 +1516,7 @@
 <section id="landingPage" class="page landing-page">
   <main class="hero">
     <div class="logo-wrap">
-      <img id="landingBrandName" class="logo" alt="FamilyGuessr" />
+      <img id="landingBrandName" class="logo" alt="FamilyGuessr">
     </div>
     <div class="cta-row">
       <button class="landing-link" id="playBtn" type="button">Play</button>
@@ -1568,7 +1549,7 @@
 
     <header class="game-header">
 
-      <img class="game-logo" id="gameBrandName" alt="FamilyGuessr" />
+      <img class="game-logo" id="gameBrandName" alt="FamilyGuessr">
 
  
 
@@ -1616,7 +1597,7 @@
 
             <div class="photo-zoom-status" id="gameZoomStatus">Zoom 100%</div>
 
-            <img id="gameImage" src="" alt="Guess image" class="main-photo" />
+            <img id="gameImage" src="" alt="Guess image" class="main-photo">
 
           </div>
 
@@ -1668,19 +1649,7 @@
 
             </div>
 
-            <input
-
-              type="range"
-
-              id="yearSlider"
-
-              min="1970"
-
-              max="2026"
-
-              value="1998"
-
-            />
+            <input type="range" id="yearSlider" min="1970" max="2026" value="1998">
 
           </div>
 
@@ -1702,7 +1671,7 @@
 
     <header class="game-header">
 
-      <img class="game-logo" id="resultsBrandName" alt="FamilyGuessr" />
+      <img class="game-logo" id="resultsBrandName" alt="FamilyGuessr">
 
  
 
@@ -1856,7 +1825,7 @@
 
             <div class="photo-zoom-status" id="resultZoomStatus">Zoom 100%</div>
 
-            <img id="resultImage" src="" alt="Guess image result" class="result-photo" />
+            <img id="resultImage" src="" alt="Guess image result" class="result-photo">
 
           </div>
 
@@ -1874,7 +1843,7 @@
 
     <header class="game-header">
 
-      <img class="game-logo" id="summaryBrandName" alt="FamilyGuessr" />
+      <img class="game-logo" id="summaryBrandName" alt="FamilyGuessr">
 
  
 
@@ -1948,15 +1917,7 @@
 
  
 
-  <script
-
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-
-    crossorigin=""
-
-  ></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
  
 
@@ -2166,13 +2127,277 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
  
 
     const rounds = [
-      { person: "", image: "photos/1-B22CAFA9-179E-4856-AF85-40979E7A988A_1_105_c.jpg", location: { lat: -34.9, lng: 138.489, name: "Adelaide, SA, Australia" }, year: 2024 },
-      { person: "", image: "https://raw.llcad-github.llan.ll.mit.edu/NA32452/temp/refs/heads/main/ted_7.jpg", location: { lat: 28.265, lng: -80.722, name: "Rockledge, FL, USA" }, year: 2025 },
-      { person: "", image: "https://raw.llcad-github.llan.ll.mit.edu/NA32452/temp/refs/heads/main/ted_6.jpg", location: { lat: 39.780, lng: -84.106, name: "Riverside, OH, USA" }, year: 2024 },
-      { person: "", image: "https://raw.llcad-github.llan.ll.mit.edu/NA32452/temp/refs/heads/main/ted_4.jpg", location: { lat: 35.898, lng: 14.509, name: "Valletta, Malta" }, year: 2026 },
-      { person: "", image: "https://raw.llcad-github.llan.ll.mit.edu/NA32452/temp/refs/heads/main/ted_3.jpg", location: { lat: 42.367, lng: -71.062, name: "Boston, MA, USA" }, year: 2026 },
-      ...Array.from({ length: GAME_ROUND_COUNT - 5 }, () => ({ person: "", image: "", location: { lat: "", lng: "", name: "" }, year: DEFAULT_YEAR }))
-    ];
+  {
+    "person": "Bert & Otto",
+    "image": "",
+    "location": {
+      "lat": "",
+      "lng": "",
+      "name": ""
+    },
+    "year": 2016
+  },
+  {
+    "person": "Oliver & Chloe",
+    "image": "",
+    "location": {
+      "lat": 8.734519,
+      "lng": 167.737181,
+      "name": ""
+    },
+    "year": 2015
+  },
+  {
+    "person": "Deb & Sarah",
+    "image": "",
+    "location": {
+      "lat": 51.507381,
+      "lng": -0.0769425,
+      "name": ""
+    },
+    "year": 2007
+  },
+  {
+    "person": "Rob",
+    "image": "",
+    "location": {
+      "lat": 43.7167859,
+      "lng": 7.3122868,
+      "name": ""
+    },
+    "year": 2007
+  },
+  {
+    "person": "Cady, Vera, Dave & Helen",
+    "image": "",
+    "location": {
+      "lat": 38.5790296,
+      "lng": -121.4898615,
+      "name": ""
+    },
+    "year": 2014
+  },
+  {
+    "person": "Otto, Liv, Sarah & Rob",
+    "image": "",
+    "location": {
+      "lat": 49.2778358,
+      "lng": -123.1088227,
+      "name": ""
+    },
+    "year": 2010
+  },
+  {
+    "person": "Cady, Otto & Dave",
+    "image": "",
+    "location": {
+      "lat": 41.4780451,
+      "lng": -87.9195996,
+      "name": ""
+    },
+    "year": 2011
+  },
+  {
+    "person": "Pierce, Bert & Rob",
+    "image": "",
+    "location": {
+      "lat": 40.9704567,
+      "lng": -73.6863658,
+      "name": ""
+    },
+    "year": 2016
+  },
+  {
+    "person": "Deb, Liv, Donald, Rob & Will",
+    "image": "",
+    "location": {
+      "lat": 39.8286574,
+      "lng": -86.1956117,
+      "name": ""
+    },
+    "year": 2009
+  },
+  {
+    "person": "Will",
+    "image": "",
+    "location": {
+      "lat": 41.979248,
+      "lng": -87.9065504,
+      "name": ""
+    },
+    "year": 2003
+  },
+  {
+    "person": "Vera & Will",
+    "image": "",
+    "location": {
+      "lat": 33.4311077,
+      "lng": -111.881787,
+      "name": ""
+    },
+    "year": 2008
+  },
+  {
+    "person": "Dave",
+    "image": "",
+    "location": {
+      "lat": 18.320014,
+      "lng": -64.7916,
+      "name": ""
+    },
+    "year": 2006
+  },
+  {
+    "person": "Will",
+    "image": "",
+    "location": {
+      "lat": 38.9417401,
+      "lng": -119.8966369,
+      "name": ""
+    },
+    "year": 2007
+  },
+  {
+    "person": "Deb",
+    "image": "",
+    "location": {
+      "lat": 38.6243883,
+      "lng": -90.196895,
+      "name": ""
+    },
+    "year": 2007
+  },
+  {
+    "person": "Oliver & Aaron",
+    "image": "",
+    "location": {
+      "lat": 42.5059779,
+      "lng": -71.8888078,
+      "name": ""
+    },
+    "year": 2023
+  },
+  {
+    "person": "Cody, Carter, Pierce & Cady",
+    "image": "",
+    "location": {
+      "lat": 42.2277391,
+      "lng": -88.3431029,
+      "name": ""
+    },
+    "year": 2022
+  },
+  {
+    "person": "Cody, Oliver & Bert",
+    "image": "",
+    "location": {
+      "lat": 36.194322,
+      "lng": -75.756207,
+      "name": ""
+    },
+    "year": 2021
+  },
+  {
+    "person": "Pierce, Liv, Sarah, Deb & Rob",
+    "image": "",
+    "location": {
+      "lat": 38.897742,
+      "lng": -77.037454,
+      "name": ""
+    },
+    "year": 2023
+  },
+  {
+    "person": "Chloe",
+    "image": "",
+    "location": {
+      "lat": 37.317006,
+      "lng": -105.138992,
+      "name": ""
+    },
+    "year": 2024
+  },
+  {
+    "person": "Kirsten & Dave",
+    "image": "",
+    "location": {
+      "lat": 37.809806,
+      "lng": -122.411561,
+      "name": ""
+    },
+    "year": 2025
+  },
+  {
+    "person": "Cady, Liv & Chloe",
+    "image": "",
+    "location": {
+      "lat": 36.557262,
+      "lng": -93.389212,
+      "name": ""
+    },
+    "year": 2023
+  },
+  {
+    "person": "Cody, Carter, Cady, Bert, Otto, Kirsten, Dave & Sarah",
+    "image": "",
+    "location": {
+      "lat": 38.5345268,
+      "lng": -121.5178604,
+      "name": ""
+    },
+    "year": 2025
+  },
+  {
+    "person": "Cody & Cady",
+    "image": "",
+    "location": {
+      "lat": 37.3275289,
+      "lng": -105.0710239,
+      "name": ""
+    },
+    "year": 2026
+  },
+  {
+    "person": "Aaron",
+    "image": "",
+    "location": {
+      "lat": 43.560933,
+      "lng": -116.567222,
+      "name": ""
+    },
+    "year": 2021
+  },
+  {
+    "person": "Kirsten",
+    "image": "",
+    "location": {
+      "lat": 40.466597,
+      "lng": -88.9328,
+      "name": ""
+    },
+    "year": 2022
+  },
+  {
+    "person": "Aaron",
+    "image": "",
+    "location": {
+      "lat": 11.9578378,
+      "lng": 120.2260286,
+      "name": ""
+    },
+    "year": 2017
+  },
+  {
+    "person": "Carter",
+    "image": "",
+    "location": {
+      "lat": 36.557262,
+      "lng": -93.389212,
+      "name": ""
+    },
+    "year": 2023
+  }
+];
 
     function updateBrandNames() {
       document.title = "FamilyGuessr";
@@ -3615,10 +3840,4 @@ function renderRound() {
     renderSetupFields();
     updateBrandNames();
 
-  </script>
-
-</body>
-
-</html>
-
- 
+  </script></body></html>
