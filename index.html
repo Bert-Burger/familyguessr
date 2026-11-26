@@ -190,11 +190,8 @@
  
 
     .hero {
-
       position: relative;
-
       z-index: 1;
-
       flex: 1;
 
       display: flex;
@@ -206,7 +203,13 @@
       gap: 8px;
 
       padding: 20px 20px 40px;
+    }
 
+    .landing-credits {
+      padding: 0 20px 24px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
     }
 
  
@@ -632,19 +635,14 @@
  
 
     .main-photo,
-
     .result-photo {
-
-      width: 100%;
-
-      height: 100%;
-
-      object-fit: cover;
-
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      max-width: none;
+      max-height: none;
       background: #fafafa;
-
       transform-origin: center center;
-
       will-change: transform;
 
       cursor: zoom-in;
@@ -1523,6 +1521,7 @@
       <button class="landing-link" id="customizeBtn" type="button">Customize</button>
     </div>
   </main>
+  <footer class="landing-credits">Made by Bert · Photo credits: Sarah</footer>
 </section>
 
 <section id="setupPage" class="page setup-page hidden">
@@ -1759,7 +1758,7 @@
 
               <span class="mini-number" id="yearScoreValue">0</span>
 
-              <span class="mini-max">/5000</span>
+              <span class="mini-max">/3000</span>
 
             </div>
 
@@ -1791,7 +1790,7 @@
 
               <span class="mini-number" id="totalScoreValue">0</span>
 
-              <span class="mini-max">/10000</span>
+              <span class="mini-max">/8000</span>
 
             </div>
 
@@ -2131,9 +2130,9 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "person": "Bert & Otto",
     "image": "photos/2-IMG_9182.jpg",
     "location": {
-      "lat": "",
-      "lng": "",
-      "name": ""
+      "lat": 22.287828,
+      "lng": 113.928797,
+      "name": "Lantau Island, Hong Kong"
     },
     "year": 2016
   },
@@ -2143,7 +2142,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 8.734519,
       "lng": 167.737181,
-      "name": ""
+      "name": "Kwajalein Atoll, Marshall Islands"
     },
     "year": 2015
   },
@@ -2153,17 +2152,17 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 51.507381,
       "lng": -0.0769425,
-      "name": ""
+      "name": "London, United Kingdom"
     },
     "year": 2007
   },
   {
     "person": "Rob",
-    "image": "photos/21-4E065084-D252-482F-AFD4-64FFCDB8B864_1_105_c.jpg",
+    "image": "photos/14-7DA7162C-3957-44D8-9EC6-9EE3CD65549F.jpg",
     "location": {
       "lat": 43.7167859,
       "lng": 7.3122868,
-      "name": ""
+      "name": "Nice, France"
     },
     "year": 2007
   },
@@ -2173,7 +2172,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 38.5790296,
       "lng": -121.4898615,
-      "name": ""
+      "name": "Sacramento, California"
     },
     "year": 2014
   },
@@ -2183,7 +2182,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 49.2778358,
       "lng": -123.1088227,
-      "name": ""
+      "name": "Vancouver, Canada"
     },
     "year": 2010
   },
@@ -2193,7 +2192,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 41.4780451,
       "lng": -87.9195996,
-      "name": ""
+      "name": "New Lenox, Illinois"
     },
     "year": 2011
   },
@@ -2203,7 +2202,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 40.9704567,
       "lng": -73.6863658,
-      "name": ""
+      "name": "Rye, New York"
     },
     "year": 2016
   },
@@ -2213,7 +2212,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 39.8286574,
       "lng": -86.1956117,
-      "name": ""
+      "name": "Indianapolis, Indiana"
     },
     "year": 2009
   },
@@ -2223,7 +2222,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 41.979248,
       "lng": -87.9065504,
-      "name": ""
+      "name": "Chicago, Illinois"
     },
     "year": 2003
   },
@@ -2233,7 +2232,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 33.4311077,
       "lng": -111.881787,
-      "name": ""
+      "name": "Mesa, Arizona"
     },
     "year": 2008
   },
@@ -2243,7 +2242,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 18.320014,
       "lng": -64.7916,
-      "name": ""
+      "name": "St John, U.S. Virgin Islands"
     },
     "year": 2006
   },
@@ -2253,7 +2252,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 38.9417401,
       "lng": -119.8966369,
-      "name": ""
+      "name": "Stateline, Nevada"
     },
     "year": 2007
   },
@@ -2263,7 +2262,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 38.6243883,
       "lng": -90.196895,
-      "name": ""
+      "name": "St. Louis, Missouri"
     },
     "year": 2007
   },
@@ -2273,7 +2272,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 42.5059779,
       "lng": -71.8888078,
-      "name": ""
+      "name": "Westminster, Massachusetts"
     },
     "year": 2023
   },
@@ -2283,7 +2282,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 42.2277391,
       "lng": -88.3431029,
-      "name": ""
+      "name": "Crystal Lake, Illinois"
     },
     "year": 2022
   },
@@ -2293,7 +2292,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 36.194322,
       "lng": -75.756207,
-      "name": ""
+      "name": "Duck, North Carolina"
     },
     "year": 2021
   },
@@ -2303,7 +2302,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 38.897742,
       "lng": -77.037454,
-      "name": ""
+      "name": "Washington, District of Columbia"
     },
     "year": 2023
   },
@@ -2313,7 +2312,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 37.317006,
       "lng": -105.138992,
-      "name": ""
+      "name": "Cuchara, Colorado"
     },
     "year": 2024
   },
@@ -2323,7 +2322,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 37.809806,
       "lng": -122.411561,
-      "name": ""
+      "name": "Fisherman's Wharf, San Francisco, California"
     },
     "year": 2025
   },
@@ -2333,7 +2332,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 36.557262,
       "lng": -93.389212,
-      "name": ""
+      "name": "Shell Knob, Missouri"
     },
     "year": 2023
   },
@@ -2343,7 +2342,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 38.5345268,
       "lng": -121.5178604,
-      "name": ""
+      "name": "Sacramento, California"
     },
     "year": 2025
   },
@@ -2353,7 +2352,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 37.3275289,
       "lng": -105.0710239,
-      "name": ""
+      "name": "Cuchara, Colorado"
     },
     "year": 2026
   },
@@ -2363,7 +2362,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 43.560933,
       "lng": -116.567222,
-      "name": ""
+      "name": "Nampa, Idaho"
     },
     "year": 2021
   },
@@ -2373,7 +2372,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 40.466597,
       "lng": -88.9328,
-      "name": ""
+      "name": "Bloomington, Illinois"
     },
     "year": 2022
   },
@@ -2383,7 +2382,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 11.9578378,
       "lng": 120.2260286,
-      "name": ""
+      "name": "Kayangan Lake, Coron, Philippines"
     },
     "year": 2017
   },
@@ -2393,7 +2392,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
     "location": {
       "lat": 36.557262,
       "lng": -93.389212,
-      "name": ""
+      "name": "Shell Knob, Missouri"
     },
     "year": 2023
   }
@@ -2595,36 +2594,42 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
 
     const photoZoomStates = new Map();
 
- 
-
     function clamp(value, min, max) {
-
       return Math.max(min, Math.min(max, value));
-
     }
 
- 
+    function fitPhotoToStage(state) {
+      const { image, stage } = state;
+      if (!image.naturalWidth || !image.naturalHeight) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      if (!stageRect.width || !stageRect.height) return;
+
+      const coverScale = Math.max(
+        stageRect.width / image.naturalWidth,
+        stageRect.height / image.naturalHeight
+      );
+      state.baseWidth = image.naturalWidth * coverScale;
+      state.baseHeight = image.naturalHeight * coverScale;
+      image.style.width = `${state.baseWidth}px`;
+      image.style.height = `${state.baseHeight}px`;
+      image.style.marginLeft = `${-state.baseWidth / 2}px`;
+      image.style.marginTop = `${-state.baseHeight / 2}px`;
+      updatePhotoZoomState(state);
+    }
 
     function updatePhotoZoomState(state) {
-
       const stageRect = state.stage.getBoundingClientRect();
-
-      const maxOffsetX = ((state.scale - 1) * stageRect.width) / 2;
-
-      const maxOffsetY = ((state.scale - 1) * stageRect.height) / 2;
-
- 
+      const imageWidth = state.baseWidth || stageRect.width;
+      const imageHeight = state.baseHeight || stageRect.height;
+      const maxOffsetX = Math.max(0, (imageWidth * state.scale - stageRect.width) / 2);
+      const maxOffsetY = Math.max(0, (imageHeight * state.scale - stageRect.height) / 2);
 
       state.offsetX = clamp(state.offsetX, -maxOffsetX, maxOffsetX);
-
       state.offsetY = clamp(state.offsetY, -maxOffsetY, maxOffsetY);
-
       state.image.style.transform = `translate(${state.offsetX}px, ${state.offsetY}px) scale(${state.scale})`;
-
-      state.stage.classList.toggle("is-zoomed", state.scale > 1);
-
+      state.stage.classList.toggle("is-zoomed", state.scale > 1 || maxOffsetX > 0 || maxOffsetY > 0);
       state.status.textContent = "Zoom " + Math.round(state.scale * 100) + "%";
-
     }
 
  
@@ -2691,16 +2696,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
 
       state.scale = nextScale;
 
-      if (state.scale === 1) {
-
-        state.offsetX = 0;
-
-        state.offsetY = 0;
-
-      }
-
       updatePhotoZoomState(state);
-
     }
 
  
@@ -2714,11 +2710,10 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
         stage,
 
         status,
-
         scale: 1,
-
+        baseWidth: 0,
+        baseHeight: 0,
         offsetX: 0,
-
         offsetY: 0,
 
         dragging: false,
@@ -2736,7 +2731,10 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
  
 
       photoZoomStates.set(image, state);
-
+      image.addEventListener("load", () => fitPhotoToStage(state));
+      state.resizeObserver = new ResizeObserver(() => fitPhotoToStage(state));
+      state.resizeObserver.observe(stage);
+      fitPhotoToStage(state);
       updatePhotoZoomState(state);
 
  
@@ -2788,39 +2786,26 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
  
 
       image.addEventListener("pointerdown", (event) => {
-
-        if (state.scale <= 1) {
-
+        const stageRect = stage.getBoundingClientRect();
+        const maxOffsetX = Math.max(0, (state.baseWidth * state.scale - stageRect.width) / 2);
+        const maxOffsetY = Math.max(0, (state.baseHeight * state.scale - stageRect.height) / 2);
+        if (maxOffsetX === 0 && maxOffsetY === 0) {
           return;
-
         }
 
- 
-
+        event.preventDefault();
         state.dragging = true;
-
         state.dragStartX = event.clientX;
-
         state.dragStartY = event.clientY;
-
         state.dragOriginX = state.offsetX;
-
         state.dragOriginY = state.offsetY;
-
         stage.classList.add("is-dragging");
-
-        image.setPointerCapture(event.pointerId);
-
+        stage.setPointerCapture(event.pointerId);
       });
 
- 
-
-      image.addEventListener("pointermove", (event) => {
-
+      stage.addEventListener("pointermove", (event) => {
         if (!state.dragging) {
-
           return;
-
         }
 
  
@@ -2835,35 +2820,18 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
 
  
 
-      function stopDragging(event) {
-
+      function stopDragging() {
         if (!state.dragging) {
-
           return;
-
         }
-
- 
 
         state.dragging = false;
-
         stage.classList.remove("is-dragging");
-
-        if (event) {
-
-          image.releasePointerCapture(event.pointerId);
-
-        }
-
       }
 
- 
-
-      image.addEventListener("pointerup", stopDragging);
-
-      image.addEventListener("pointercancel", stopDragging);
-
-      image.addEventListener("pointerleave", stopDragging);
+      stage.addEventListener("pointerup", stopDragging);
+      stage.addEventListener("pointercancel", stopDragging);
+      stage.addEventListener("lostpointercapture", stopDragging);
 
  
 
@@ -3145,7 +3113,7 @@ function getCurrentRound() {
 function updateGameHeader() {
   roundDisplay.textContent = (currentRoundIndex + 1) + "/" + rounds.length;
   topScoreValue.textContent = totalGameScore;
-  document.getElementById("summaryScoreDenominator").textContent = "/" + rounds.length * 10000;
+  document.getElementById("summaryScoreDenominator").textContent = "/" + rounds.length * 8000;
 }
 
     
@@ -3275,13 +3243,13 @@ function renderRound() {
 
           <div class="round-title">${index + 1}. ${result.title}</div>
 
-          <div class="round-stat"><strong>Year:</strong> ${result.yearScore}/5000</div>
+          <div class="round-stat"><strong>Year:</strong> ${result.yearScore}/3000</div>
 
           <div class="round-stat"><strong>Location:</strong> ${result.locationScore}/5000</div>
 
           <div class="round-stat"><strong>Distance:</strong> ${result.distanceKm.toFixed(1)} km</div>
 
-          <div class="round-stat"><strong>Total:</strong> ${result.totalScore}/10000</div>
+          <div class="round-stat"><strong>Total:</strong> ${result.totalScore}/8000</div>
 
         `;
 
