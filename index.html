@@ -2166,7 +2166,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
  
 
     const rounds = [
-      { person: "", image: "https://raw.llcad-github.llan.ll.mit.edu/NA32452/temp/refs/heads/main/ted_pic_2.jpg", location: { lat: -34.9, lng: 138.489, name: "Adelaide, SA, Australia" }, year: 2024 },
+      { person: "", image: "photos/1-B22CAFA9-179E-4856-AF85-40979E7A988A_1_105_c.jpg", location: { lat: -34.9, lng: 138.489, name: "Adelaide, SA, Australia" }, year: 2024 },
       { person: "", image: "https://raw.llcad-github.llan.ll.mit.edu/NA32452/temp/refs/heads/main/ted_7.jpg", location: { lat: 28.265, lng: -80.722, name: "Rockledge, FL, USA" }, year: 2025 },
       { person: "", image: "https://raw.llcad-github.llan.ll.mit.edu/NA32452/temp/refs/heads/main/ted_6.jpg", location: { lat: 39.780, lng: -84.106, name: "Riverside, OH, USA" }, year: 2024 },
       { person: "", image: "https://raw.llcad-github.llan.ll.mit.edu/NA32452/temp/refs/heads/main/ted_4.jpg", location: { lat: 35.898, lng: 14.509, name: "Valletta, Malta" }, year: 2026 },
@@ -2212,7 +2212,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
       });
     }
 
-    function collectSetup({ allowIncomplete = false } = {}) {
+    function collectSetup({ allowIncomplete = true } = {}) {
       const configuredRounds = [];
       const rows = [...roundSetupList.querySelectorAll(".round-editor")];
       for (let index = 0; index < rows.length; index += 1) {
@@ -2227,7 +2227,7 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
         const lat = latValue === "" ? "" : Number(latValue);
         const lng = lngValue === "" ? "" : Number(lngValue);
         const year = yearValue === "" ? "" : Number(yearValue);
-        if (!allowIncomplete || person) {
+        /*if (!allowIncomplete || person) {
           if (!person) return { error: "Round " + (index + 1) + ": enter who is in this photo." };
         }
         if (!allowIncomplete || image) {
@@ -2247,14 +2247,14 @@ const nextRoundBtn = document.getElementById("nextRoundBtn");
         }
         if (!allowIncomplete || yearValue) {
           if (yearValue === "" || !Number.isInteger(year) || year < YEAR_MIN || year > YEAR_MAX) return { error: "Round " + (index + 1) + ": year must be from 1970 to 2026." };
-        }
+        }*/
         configuredRounds.push({ person, image, location: { lat, lng, name: locationName }, year });
       }
       if (!allowIncomplete && configuredRounds.length !== GAME_ROUND_COUNT) return { error: "All 15 rounds need answers." };
       return { configuredRounds };
     }
 
-    function saveSetup({ allowIncomplete = false } = {}) {
+    function saveSetup({ allowIncomplete = true } = {}) {
       const setup = collectSetup({ allowIncomplete });
       if (setup.error) {
         setupStatus.textContent = setup.error;
