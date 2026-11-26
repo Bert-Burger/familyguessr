@@ -3733,13 +3733,13 @@ function renderRound() {
  
 
     function startConfiguredGame() {
-      if (!hasCompleteSetup()) {
+      /*if (!hasCompleteSetup()) {
         renderSetupFields();
         setupStatus.textContent = "Customize all 15 rounds before playing.";
         showOnly(setupPage);
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
-      }
+      }*/
       resetForNewRun();
       showGamePage();
     }
